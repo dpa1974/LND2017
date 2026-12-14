@@ -70,7 +70,8 @@ Implicación de licencia: si usamos youtubedl-android y **distribuimos** el APK,
 Hoja inferior con:
 - **Vídeo · mejor calidad** (opción por defecto, un toque)
 - **Vídeo · elegir calidad…** → lista de los formatos que devuelve yt-dlp (`-F`) para ese enlace
-- **Solo audio** → `-x` con ffmpeg (incluido en youtubedl-android)
+- **Solo audio · M4A** → pista original sin recodificar (rápido, sin pérdida)
+- **Solo audio · MP3** → `-x --audio-format mp3` con ffmpeg (incluido en youtubedl-android)
 La app recuerda la última opción elegida.
 
 ## 6. Fases
@@ -106,7 +107,8 @@ Valoración: **no merece la pena al principio.**
 | 2026-12-14 | Uso personal, sideload, sin Play Store | Respuesta de Diego; elimina riesgos 2 y 3 y la obligación GPL de publicar código |
 | 2026-12-14 | Instagram con login vía WebView + cookies cifradas | Respuesta de Diego |
 | 2026-12-14 | Menú de calidad + solo audio en hoja inferior | Respuesta de Diego |
+| 2026-12-14 | Audio en M4A y MP3 | Respuesta de Diego |
 | 2026-12-14 | Enfoque B (app propia mínima + youtubedl-android) | "Más simple que Seal" → poca UI, sin fork |
 
 ## 10. Estado actual
-Fase 1. Decidido: uso personal, enfoque B, login IG, menú de calidad/audio. Siguiente: repo nuevo y compilación en GitHub Actions; formato de audio.
+Fase 1. Decidido: uso personal, enfoque B, login IG, menú de calidad/audio. Audio M4A+MP3. Siguiente: diseño visual (maquetas) y después repo nuevo + GitHub Actions.
