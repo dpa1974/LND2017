@@ -73,8 +73,8 @@ Valoración: **no merece la pena al principio.**
   ajustes) o un agente Haiku para revisar periódicamente issues de yt-dlp sobre IG/TikTok.
 
 ## 8. Preguntas abiertas
-- [ ] ¿Uso personal (sideload) o publicar (Play Store / F-Droid)?
-- [ ] ¿Por qué propia en vez de Seal/YTDLnis? (aprender, UX concreta, control…)
+- [x] ¿Uso personal o publicar? → **Solo personal (sideload)**
+- [x] ¿Por qué propia? → **Sin anuncios y más simple que Seal**
 - [ ] ¿Dónde vive el código? (recomendado: repo nuevo, no `LND2017`, que es de prácticas)
 - [ ] ¿Dónde compilar? (GitHub Actions / PC propio con Android Studio)
 - [ ] ¿Solo vídeo o también audio (MP3), fotos y carruseles de IG?
@@ -85,6 +85,8 @@ Valoración: **no merece la pena al principio.**
 | Fecha | Decisión | Motivo |
 |---|---|---|
 | 2026-12-14 | Basarse en yt-dlp, no en extractores propios | IG/TikTok cambian a menudo; yt-dlp se mantiene solo |
+| 2026-12-14 | Uso personal, sideload, sin Play Store | Respuesta de Diego; elimina riesgos 2 y 3 y la obligación GPL de publicar código |
+| 2026-12-14 | Enfoque B (app propia mínima + youtubedl-android) | "Más simple que Seal" → poca UI, sin fork |
 
 ## 10. Estado actual
-Fase 1. Documento creado; esperando respuestas de la sección 8.
+Fase 1. Uso personal y enfoque B decididos. Siguiente pregunta: Instagram con login o solo público.
