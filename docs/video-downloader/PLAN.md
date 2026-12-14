@@ -111,4 +111,4 @@ Valoración: **no merece la pena al principio.**
 | 2026-12-14 | Enfoque B (app propia mínima + youtubedl-android) | "Más simple que Seal" → poca UI, sin fork |
 
 ## 10. Estado actual
-Fase 1. Decidido: uso personal, enfoque B, login IG, menú de calidad/audio. Audio M4A+MP3. Siguiente: diseño visual (maquetas) y después repo nuevo + GitHub Actions.
+Fase 1. Decidido: uso personal, enfoque B, login IG, menú de calidad/audio. Audio M4A+MP3. Maquetas de 3 estilos publicadas (A claro, B oscuro, C bloques): https://claude.ai/artifact/NHcD4fxs17NictpT5R4BUF — pendiente elegir estilo. Después: repo nuevo + GitHub Actions. Nombre "Bajar" provisional.
