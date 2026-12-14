@@ -93,12 +93,12 @@ Valoración: **no merece la pena al principio.**
 ## 8. Preguntas abiertas
 - [x] ¿Uso personal o publicar? → **Solo personal (sideload)**
 - [x] ¿Por qué propia? → **Sin anuncios y más simple que Seal**
-- [ ] ¿Dónde vive el código? (recomendado: repo nuevo, no `LND2017`, que es de prácticas)
-- [ ] ¿Dónde compilar? (GitHub Actions / PC propio con Android Studio)
+- [x] Código → repo privado nuevo `bajar-android`
+- [x] Compilar → GitHub Actions
+- [ ] Fotos y carruseles de IG
 - [x] ¿Audio? → **Sí: menú para elegir calidad y opción "solo audio"**
-- [ ] Fotos y carruseles de IG: pendiente
 - [x] ¿Instagram con login? → **Sí, con login** (uso real: 3-5 descargas/mes)
-- [ ] Lenguaje/UI: ¿Kotlin + Compose te vale o prefieres Java/XML, Flutter…?
+- [x] Lenguaje/UI → Kotlin + Compose (decisión de Claude, no objetada)
 
 ## 9. Registro de decisiones
 | Fecha | Decisión | Motivo |
@@ -108,8 +108,11 @@ Valoración: **no merece la pena al principio.**
 | 2026-12-14 | Instagram con login vía WebView + cookies cifradas | Respuesta de Diego |
 | 2026-12-14 | Menú de calidad + solo audio en hoja inferior | Respuesta de Diego |
 | 2026-12-14 | Audio en M4A y MP3 | Respuesta de Diego |
-| 2026-12-14 | Estilo visual: B + fondo de A + turquesa (variante D) | Elección de Diego sobre las maquetas |
+| 2026-12-14 | Estilo visual: B + fondo de A + azul petróleo (variante D) | Elección de Diego sobre las maquetas |
+| 2026-12-14 | Repo privado `bajar-android` + GitHub Actions | Elección de Diego. Claude no puede crear repos desde esta sesión (403): lo crea Diego |
 | 2026-12-14 | Enfoque B (app propia mínima + youtubedl-android) | "Más simple que Seal" → poca UI, sin fork |
 
 ## 10. Estado actual
-Fase 1. Decidido: uso personal, enfoque B, login IG, menú de calidad/audio. Audio M4A+MP3. Maquetas de 3 estilos publicadas (A claro, B oscuro, C bloques): https://claude.ai/artifact/NHcD4fxs17NictpT5R4BUF — **elegido: variante D** (estructura y tipografía de B, fondo claro de A, acento turquesa #14B8A6, texto de acento #0F766E). Pendiente confirmar. Después: repo nuevo + GitHub Actions. Nombre "Bajar" provisional.
+Fase 1. Decidido: uso personal, enfoque B, login IG, menú de calidad/audio. Audio M4A+MP3. Maquetas de 3 estilos publicadas (A claro, B oscuro, C bloques): https://claude.ai/artifact/NHcD4fxs17NictpT5R4BUF — **elegido: variante D** (estructura y tipografía de B, fondo claro de A, acento **azul petróleo #0E5A6B** con texto blanco). Después: repo nuevo + GitHub Actions. Nombre "Bajar" provisional.
+
+Diseño escrito: `docs/superpowers/specs/2026-12-14-bajar-android-design.md` (pendiente de aprobación). Siguiente: Diego crea el repo y lo conecta; después plan de implementación.
