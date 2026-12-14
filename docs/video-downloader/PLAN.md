@@ -56,6 +56,23 @@ Implicación de licencia: si usamos youtubedl-android y **distribuimos** el APK,
 - **Stack:** Kotlin, Jetpack Compose, Material 3, WorkManager, Room (historial), minSdk 24.
 - **Sin** anuncios, analíticas ni red salvo la de descarga.
 
+### 5.1 Login de Instagram
+- Pantalla de login = `WebView` con instagram.com. Al detectar sesión, se leen las cookies con
+  `CookieManager`, se convierten a formato Netscape (`cookies.txt`) y se guardan **cifradas**
+  (Android Keystore / `EncryptedFile`) en almacenamiento privado de la app.
+- En cada descarga se descifran a un fichero temporal, se pasa `--cookies` a yt-dlp y se borra.
+- Botón "Cerrar sesión" que borra cookies y la caché de la WebView.
+- Riesgo de bloqueo con 3-5 descargas/mes: despreciable. Instagram no publica límites; los problemas
+  conocidos aparecen con ráfagas (decenas o cientos seguidas) o patrones automatizados. Medida
+  barata: una descarga cada vez, nunca en bucle, y reutilizar el mismo User-Agent que la WebView.
+
+### 5.2 Menú de descarga (al compartir o pulsar Descargar)
+Hoja inferior con:
+- **Vídeo · mejor calidad** (opción por defecto, un toque)
+- **Vídeo · elegir calidad…** → lista de los formatos que devuelve yt-dlp (`-F`) para ese enlace
+- **Solo audio** → `-x` con ffmpeg (incluido en youtubedl-android)
+La app recuerda la última opción elegida.
+
 ## 6. Fases
 1. **Decisiones** (este documento, sección 8) ← *estamos aquí*
 2. Spike: proyecto Gradle mínimo que descarga 1 enlace de TikTok con youtubedl-android (CI en GitHub Actions)
@@ -77,8 +94,9 @@ Valoración: **no merece la pena al principio.**
 - [x] ¿Por qué propia? → **Sin anuncios y más simple que Seal**
 - [ ] ¿Dónde vive el código? (recomendado: repo nuevo, no `LND2017`, que es de prácticas)
 - [ ] ¿Dónde compilar? (GitHub Actions / PC propio con Android Studio)
-- [ ] ¿Solo vídeo o también audio (MP3), fotos y carruseles de IG?
-- [ ] ¿Instagram con login (cookies) o solo contenido público?
+- [x] ¿Audio? → **Sí: menú para elegir calidad y opción "solo audio"**
+- [ ] Fotos y carruseles de IG: pendiente
+- [x] ¿Instagram con login? → **Sí, con login** (uso real: 3-5 descargas/mes)
 - [ ] Lenguaje/UI: ¿Kotlin + Compose te vale o prefieres Java/XML, Flutter…?
 
 ## 9. Registro de decisiones
@@ -86,7 +104,9 @@ Valoración: **no merece la pena al principio.**
 |---|---|---|
 | 2026-12-14 | Basarse en yt-dlp, no en extractores propios | IG/TikTok cambian a menudo; yt-dlp se mantiene solo |
 | 2026-12-14 | Uso personal, sideload, sin Play Store | Respuesta de Diego; elimina riesgos 2 y 3 y la obligación GPL de publicar código |
+| 2026-12-14 | Instagram con login vía WebView + cookies cifradas | Respuesta de Diego |
+| 2026-12-14 | Menú de calidad + solo audio en hoja inferior | Respuesta de Diego |
 | 2026-12-14 | Enfoque B (app propia mínima + youtubedl-android) | "Más simple que Seal" → poca UI, sin fork |
 
 ## 10. Estado actual
-Fase 1. Uso personal y enfoque B decididos. Siguiente pregunta: Instagram con login o solo público.
+Fase 1. Decidido: uso personal, enfoque B, login IG, menú de calidad/audio. Siguiente: repo nuevo y compilación en GitHub Actions; formato de audio.
